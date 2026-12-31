@@ -38,3 +38,8 @@ danach auf GitHub Pages. Von Hand startest du ihn mit `gh workflow run apt`.
 | `appstream-catalog.py`, `icons/` | was KDE Discover und GNOME Software anzeigen |
 | `gbomacfly.asc` | der öffentliche Schlüssel |
 | `setup.sh` | richtet das alles ein, einmal nötig |
+
+## Lizenz
+
+[Apache-2.0](LICENSE). Sie gilt für die Skripte hier. Die Pakete haben die Lizenzen ihrer Projekte, das Icon von WatchYourLAN stammt von
+[Freepik bei Flaticon](https://www.flaticon.com/free-icons/access-point).

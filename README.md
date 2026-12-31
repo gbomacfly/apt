@@ -37,3 +37,8 @@ Pages. To start it by hand: `gh workflow run apt`.
 | `appstream-catalog.py`, `icons/` | what KDE Discover and GNOME Software show |
 | `gbomacfly.asc` | the public key |
 | `setup.sh` | sets all of this up, needed once |
+
+## License
+
+[Apache-2.0](LICENSE). It applies to the scripts here. The packages have the licenses of their projects, the icon of WatchYourLAN is by
+[Freepik from Flaticon](https://www.flaticon.com/free-icons/access-point).
