@@ -1,0 +1,54 @@
+name: announce
+# The last job of a release in the projects calls this. It writes the version into released/,
+# which starts apt.yml. APT_KEY is a deploy key of this repository, setup.sh makes one for each.
+on:
+  workflow_call:
+    secrets:
+      APT_KEY:
+        required: false
+
+permissions: {}
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          APT_KEY: ${{ secrets.APT_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ -z $APT_KEY ]]; then
+            echo "::notice::no secret APT_KEY, the archive for apt stays as it is"
+            exit 0
+          fi
+          name=${GITHUB_REPOSITORY#*/}
+          name=${name,,}
+          version=${GITHUB_REF_NAME#v}
+          if [[ ! $version =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
+            echo "$GITHUB_REF_NAME is not a version for the archive"
+            exit 0
+          fi
+          work=$(mktemp -d)
+          (umask 077 && printf '%s\n' "$APT_KEY" >"$work/key")
+          # the keys of GitHub, as it publishes them, instead of trusting whoever answers
+          gh api meta --jq '.ssh_keys[] | "github.com " + .' >"$work/hosts"
+          export GIT_SSH_COMMAND="ssh -i $work/key -o IdentitiesOnly=yes -o UserKnownHostsFile=$work/hosts"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q git@github.com:gbomacfly/apt.git "$work/apt"
+          cd "$work/apt"
+          there=$(cat "released/$name" 2>/dev/null || true)
+          if [[ -n $there && $(printf '%s\n' "$there" "$version" | sort -V | tail -n 1) == "$there" ]]; then
+            echo "the archive has $there already"
+            exit 0
+          fi
+          printf '%s\n' "$version" >"released/$name"
+          git add released
+          git commit -q -m "$name $version"
+          # two projects can have a release at the same time
+          for _ in 1 2 3 4 5; do
+            if git push -q; then exit 0; fi
+            git pull -q --rebase
+          done
+          exit 1

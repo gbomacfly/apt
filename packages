@@ -1,0 +1,5 @@
+# One repository on GitHub per line. Its releases have to contain .deb files, and the
+# package has to be called like the repository, in lower case.
+gbomacfly/WatchYourLAN
+gbomacfly/groovelint
+gbomacfly/rbtop

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WatchYourLAN, groovelint and rbtop for Debian and Ubuntu</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 50rem; margin: 3rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; }
+pre { padding: 1rem; overflow-x: auto; border: 1px solid; border-radius: 8px; }
+</style>
+<h1>WatchYourLAN, groovelint and rbtop for Debian and Ubuntu</h1>
+<p><a href="https://github.com/gbomacfly/WatchYourLAN">WatchYourLAN</a>, <a href="https://github.com/gbomacfly/groovelint">groovelint</a> and <a href="https://github.com/gbomacfly/rbtop">rbtop</a>
+with updates by <code>apt upgrade</code>.</p>
+<pre>sudo install -d -m 755 /etc/apt/keyrings
+sudo curl -fsSLo /etc/apt/keyrings/gbomacfly.asc https://gbomacfly.github.io/apt/gbomacfly.asc
+sudo curl -fsSLo /etc/apt/sources.list.d/gbomacfly.sources https://gbomacfly.github.io/apt/gbomacfly.sources
+sudo apt update
+sudo apt install groovelint   # or watchyourlan, rbtop</pre>
+<p>More in the <a href="https://github.com/gbomacfly/apt">repository</a>, <a href="https://github.com/gbomacfly/apt/blob/main/README.de.md" lang="de" hreflang="de">auch auf Deutsch</a>.</p>
