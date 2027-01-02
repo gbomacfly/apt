@@ -10,6 +10,11 @@ Eine Paketquelle für Debian, Ubuntu, Raspberry Pi OS und Proxmox VE. Updates ko
 | [`groovelint`](https://github.com/gbomacfly/groovelint) | bringt Ordnung in eine Musiksammlung; amd64, arm64 |
 | [`rbtop`](https://github.com/gbomacfly/rbtop) | zeigt, was dein Rechner gerade macht; amd64, arm64 |
 
+> [!WARNING]
+> **Von einer KI geschrieben.** Die Dateien hier, groovelint, rbtop und die Änderungen im Fork von WatchYourLAN hat eine KI
+> geschrieben (Claude, Anthropic). **Kein Mensch hat den Code Zeile für Zeile geprüft.** Das ursprüngliche WatchYourLAN
+> stammt von [aceberg](https://github.com/aceberg/WatchYourLAN), dafür gilt das nicht. Nutzung auf eigene Gefahr, siehe [LICENSE](LICENSE).
+
 ```sh
 sudo install -d -m 755 /etc/apt/keyrings
 sudo curl -fsSLo /etc/apt/keyrings/gbomacfly.asc https://gbomacfly.github.io/apt/gbomacfly.asc
